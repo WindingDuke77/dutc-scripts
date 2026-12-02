@@ -392,10 +392,10 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
 
     <div class="group">
       <h3>Block keywords</h3>
-      <div class="row"><button class="tag" data-copy="Special">Special</button><div class="what">Loadout container. Amounts go in its Custom Data, with Isy's modes: <code>100</code>, <code>100M</code> (minimum), <code>100L</code> (limit), <code>All</code>.</div></div>
+      <div class="row"><button class="tag" data-copy="Special">Special</button><div class="what">Loadout container. Amounts go in its Custom Data, with Isy's modes: <code>100</code>, <code>100M</code> (minimum), <code>100L</code> (limit), <code>All</code>. <code>Others=0</code> sends everything not listed to storage.</div></div>
       <div class="row"><button class="tag" data-copy="Locked">Locked</button><div class="what">The script never touches it.</div></div>
       <div class="row"><button class="tag" data-copy="Hidden">Hidden</button><div class="what">Not counted, not shown, left out of sorting.</div></div>
-      <div class="row"><button class="tag" data-copy="!manual">!manual</button><div class="what">On a refinery, assembler or other machine: excluded from management.</div></div>
+      <div class="row"><button class="tag" data-copy="!manual">!manual</button><div class="what">On a refinery, assembler or other machine: excluded from management. Only stray ore gets taken out of idle assemblers and survival kits.</div></div>
       <div class="row"><button class="tag" data-copy="[No Sorting]">[No Sorting]</button><div class="what">On a connector: the ship docked there is left alone. <code>[No IIM]</code> does the same.</div></div>
     </div>
 
