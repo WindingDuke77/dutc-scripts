@@ -26,6 +26,7 @@
   --green: #50DC78;
   --blue: #78A0FF;
   --orange: #FF8A3D;
+  --violet: #B07CFF;
   --acc: var(--amber);
   --radius: 10px;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -188,7 +189,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
   <div class="wrap">
     <div class="brand"><span>DUTC</span><span class="haz" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sub">SCRIPT GUIDE</span></div>
     <h1>Every tag, <span>one page</span></h1>
-    <p class="lead">LCD tags, block keywords and toolbar arguments for all four <b>DUTC</b> Space Engineers scripts. Search for anything, click a tag to copy it, click a preview to see the screen it makes.</p>
+    <p class="lead">LCD tags, block keywords and toolbar arguments for all five <b>DUTC</b> Space Engineers scripts. Search for anything, click a tag to copy it, click a preview to see the screen it makes.</p>
   </div>
 </header>
 
@@ -203,6 +204,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
       <a href="#solar" style="--c: var(--orange)">Solar Tracker</a>
       <a href="#bar" style="--c: var(--green)">Build &amp; Repair</a>
       <a href="#inventory" style="--c: var(--blue)">Inventory</a>
+      <a href="#refuel" style="--c: var(--violet)">Refueler</a>
     </nav>
   </div>
 </div>
@@ -220,7 +222,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
     </div>
     <div class="basic">
       <h3>Brackets or not</h3>
-      <p>Power Deck, Solar Tracker and Build &amp; Repair use square brackets. Inventory Manager tags have none, like <code>DUTC-main</code>, so old Isy's setups keep working. Bracket tags work in capitals or lower case; Inventory Manager keywords must be typed as shown.</p>
+      <p>Power Deck, Solar Tracker, Build &amp; Repair and Refueler use square brackets. Inventory Manager tags have none, like <code>DUTC-main</code>, so old Isy's setups keep working. Bracket tags work in capitals or lower case; Inventory Manager keywords must be typed as shown.</p>
     </div>
     <div class="basic">
       <h3>One PB each</h3>
@@ -251,7 +253,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
     <div class="group">
       <h3>Block keywords</h3>
       <div class="row"><button class="tag" data-copy="[MAIN]">[MAIN]</button><div class="what">On a power producer: <b>main power</b>, kept on. Works on any reactor, engine or modded generator (fusion reactors, TD Power Core...).</div><button class="shot" data-img="img/power-tiers.png" aria-label="Preview of the [BATT] screen with power tiers"><img src="img/power-tiers.png" alt="" loading="lazy" width="512" height="512"></button></div>
-      <div class="row"><button class="tag" data-copy="[BACKUP]">[BACKUP]</button><div class="what">On a power producer: <b>backup power</b>, on at 20%, off at 90%. Untagged hydrogen engines and reactors are backups already.</div><button class="shot" data-img="img/power-tierpower.png" aria-label="Preview of the [POWER] screen with power tiers"><img src="img/power-tierpower.png" alt="" loading="lazy" width="512" height="512"></button></div>
+      <div class="row"><button class="tag" data-copy="[BACKUP]">[BACKUP]</button><div class="what">On a power producer: <b>backup power</b>, on at 20%, off at 90%. Untagged hydrogen engines and reactors are backups already. Held off while DUTC Refueler refuels the ship at a dock.</div><button class="shot" data-img="img/power-tierpower.png" aria-label="Preview of the [POWER] screen with power tiers"><img src="img/power-tierpower.png" alt="" loading="lazy" width="512" height="512"></button></div>
       <div class="row"><button class="tag" data-copy="[EMS]">[EMS]</button><div class="what">On a power producer: <b>emergency power</b>, only on at 5%, off again at 30%.</div></div>
       <div class="row"><button class="tag" data-copy="[ignore]">[ignore]</button><div class="what">On any block: Power Deck leaves it alone. It isn't switched, counted or listed.</div></div>
     </div>
@@ -423,12 +425,62 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
     </div>
   </section>
 
+  <!-- ================= REFUELER ================= -->
+  <section class="script" id="refuel" style="--acc: var(--violet)">
+    <div class="head">
+      <span class="haz" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <h2>DUTC Refueler</h2>
+      <div class="links"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3851189268">Workshop</a></div>
+    </div>
+    <p class="intro">Goes on the <b>ship's</b> PB. When the ship docks, batteries go to <b>recharge</b> and tanks to <b>stockpile</b>; when it undocks, everything goes back exactly as it was. No timers needed.</p>
+
+    <div class="group">
+      <h3>Screens</h3>
+      <div class="row"><button class="tag" data-copy="[REFUEL]">[REFUEL]</button><div class="what"><b>Refuel status.</b> Refuelling or ready, where you're docked, battery gauge with time to full, hydrogen and oxygen bars. <code>NO SUPPLY</code> means this dock has none of that gas, and it doesn't hold up READY. The PB's own screen shows this too.</div><button class="shot" data-img="img/refuel-refuel.png" aria-label="Preview of the [REFUEL] screen"><img src="img/refuel-refuel.png" alt="" loading="lazy" width="512" height="512"></button></div>
+      <div class="row"><button class="tag" data-copy="[REFUEL]">[REFUEL]</button><div class="what"><b>No power at the dock.</b> Trade stations and flat bases send nothing: after 15 seconds without any charge the batteries go back to normal and the screen says <code>NO POWER HERE</code>. Tanks keep filling.</div><button class="shot" data-img="img/refuel-nopower.png" aria-label="Preview of the [REFUEL] screen with no power at the dock"><img src="img/refuel-nopower.png" alt="" loading="lazy" width="512" height="512"></button></div>
+    </div>
+
+    <div class="group">
+      <h3>Block tags</h3>
+      <p class="note">Who supplies who is worked out by itself: a station always does, between two ships the one with more battery does, so two ships never both go to recharge.</p>
+      <div class="row"><button class="tag" data-copy="[REFUEL]">[REFUEL]</button><div class="what">On a <b>connector</b>: always refuel there, even from a smaller ship.</div></div>
+      <div class="row"><button class="tag" data-copy="[DOCK-OFF]">[DOCK-OFF]</button><div class="what">On any block (thrusters, antennas, lights...): <b>off while refuelling</b>, back on when you leave. Blocks that were already off stay off.</div></div>
+      <div class="row"><button class="tag" data-copy="[KEEP]">[KEEP]</button><div class="what">On a battery: this one stays on Auto and keeps the ship powered while docked. Without the tag, the fullest battery does it.</div></div>
+      <div class="row"><button class="tag" data-copy="[ignore]">[ignore]</button><div class="what">On a connector: docking there doesn't count. On a battery or tank: never touched.</div></div>
+    </div>
+
+    <div class="group">
+      <h3>Timer tags</h3>
+      <p class="note">In a timer block's name. The timer is triggered straight away, its own delay is skipped. Example: an <code>[ON-DOCK]</code> timer that runs the Inventory Manager PB with <code>unload</code>.</p>
+      <div class="row"><button class="tag" data-copy="[ON-DOCK]">[ON-DOCK]</button><div class="what">When refuelling starts.</div></div>
+      <div class="row"><button class="tag" data-copy="[ON-UNDOCK]">[ON-UNDOCK]</button><div class="what">When the ship leaves.</div></div>
+      <div class="row"><button class="tag" data-copy="[ON-FULL]">[ON-FULL]</button><div class="what">When batteries and tanks are full.</div></div>
+    </div>
+
+    <div class="group">
+      <h3>Arguments</h3>
+      <div class="row"><button class="tag" data-copy="off">off</button><div class="what">Put everything back and stop.</div></div>
+      <div class="row"><button class="tag" data-copy="on">on</button><div class="what">Start again.</div></div>
+      <div class="row"><button class="tag" data-copy="rescan">rescan</button><div class="what">Look for blocks right now. It also rescans by itself about every 10 seconds.</div></div>
+    </div>
+
+    <div class="group">
+      <h3>Settings</h3>
+      <p class="note">At the top of the script.</p>
+      <div class="row"><button class="tag alt" data-copy="KEEP_AUTO">KEEP_AUTO</button><div class="what">How many batteries stay on Auto while docked. Default 1. 0 only on ships with a reactor or engine, or the ship goes dark when it undocks.</div></div>
+      <div class="row"><button class="tag alt" data-copy="SUPPLIER_MIN">SUPPLIER_MIN</button><div class="what">Stop charging from the other side when its batteries drop below this %, so one ship can't empty your base. 0 (off) by default.</div></div>
+      <div class="row"><button class="tag alt" data-copy="DOCK_DELAY">DOCK_DELAY</button><div class="what">Seconds a connection has to hold before refuelling starts. Default 2.</div></div>
+      <div class="row"><button class="tag alt" data-copy="FULL_PCT">FULL_PCT</button><div class="what">Batteries and tanks at or above this % count as full. Default 99.</div></div>
+      <div class="row"><button class="tag alt" data-copy="MANAGE_BATTERIES">MANAGE_BATTERIES</button><div class="what">Switch batteries to recharge while docked. <code>MANAGE_TANKS</code> does the same for tank stockpile. Both on by default.</div></div>
+    </div>
+  </section>
+
   <p class="empty" id="empty">Nothing matches that. Try a shorter word.</p>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Scripts by Dutchess77 on the Steam Workshop. Updated November 2026.</span>
+    <span>Scripts by Dutchess77 on the Steam Workshop. Updated December 2026.</span>
     <a href="https://github.com/WindingDuke77/dutc-scripts">Edit this page on GitHub</a>
   </div>
 </footer>
