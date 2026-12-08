@@ -400,6 +400,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
       <div class="row"><button class="tag" data-copy="Hidden">Hidden</button><div class="what">Not counted, not shown, left out of sorting.</div></div>
       <div class="row"><button class="tag" data-copy="!manual">!manual</button><div class="what">On a refinery, assembler or other machine: excluded from management. Only stray ore gets taken out of idle assemblers and survival kits.</div></div>
       <div class="row"><button class="tag" data-copy="[No Sorting]">[No Sorting]</button><div class="what">On a connector: the ship docked there is left alone. <code>[No IIM]</code> does the same.</div></div>
+      <div class="row"><button class="tag" data-copy="priority=10">priority=10</button><div class="what">In a PB's Custom Data. When docked grids each run the script, the PB with the highest number is the active manager and the others go standby. No line counts as 0, then a station beats a ship.</div></div>
     </div>
 
     <div class="group">
