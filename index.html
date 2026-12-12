@@ -247,7 +247,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
       <div class="row"><button class="tag" data-copy="[H2]">[H2]</button><div class="what"><b>Hydrogen tanks.</b> Total gauge plus a fill bar per tank.</div><button class="shot" data-img="img/power-h2.png" aria-label="Preview of the [H2] screen"><img src="img/power-h2.png" alt="" loading="lazy" width="512" height="512"></button></div>
       <div class="row"><button class="tag" data-copy="[O2]">[O2]</button><div class="what"><b>Oxygen tanks.</b> Total gauge plus a fill bar per tank.</div><button class="shot" data-img="img/power-o2.png" aria-label="Preview of the [O2] screen"><img src="img/power-o2.png" alt="" loading="lazy" width="512" height="512"></button></div>
       <div class="row"><button class="tag" data-copy="[GAS]">[GAS]</button><div class="what"><b>Gas storage.</b> Hydrogen and oxygen together on one screen.</div><button class="shot" data-img="img/power-gas.png" aria-label="Preview of the [GAS] screen"><img src="img/power-gas.png" alt="" loading="lazy" width="512" height="512"></button></div>
-      <div class="row"><button class="tag" data-copy="[DOCKED]">[DOCKED]</button><div class="what"><b>Docking list.</b> Every ship docked on a connector: battery %, hydrogen %, charging or draining, and which connector it sits on. A ship docked to a docked ship shows "via" that ship.</div><button class="shot" data-img="img/power-docked.png" aria-label="Preview of the [DOCKED] screen"><img src="img/power-docked.png" alt="" loading="lazy" width="512" height="512"></button></div>
+      <div class="row"><button class="tag" data-copy="[DOCKED]">[DOCKED]</button><div class="what"><b>Docking list.</b> Every ship or cargo pod docked on a connector: battery %, cargo %, hydrogen %, oxygen %, charging or draining, and which connector it sits on. The name is the grid's name. A ship docked to a docked ship shows "via" that ship.</div><button class="shot" data-img="img/power-docked.png" aria-label="Preview of the [DOCKED] screen"><img src="img/power-docked.png" alt="" loading="lazy" width="512" height="512"></button></div>
     </div>
 
     <div class="group">
@@ -422,7 +422,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
       <div class="row"><button class="tag" data-copy="items ">items &lt;text&gt;</button><div class="what">List item ids matching the text, to get exact names for the autocrafting list.</div></div>
       <div class="row"><button class="tag" data-copy="bp ">bp &lt;name&gt;</button><div class="what">Test a blueprint name and show which assembler types can see it.</div></div>
       <div class="row"><button class="tag" data-copy="bps">bps</button><div class="what">List every blueprint learned from items you queued by hand.</div></div>
-      <div class="row"><button class="tag" data-copy="unload">unload / load</button><div class="what">On a docked ship's PB: empty its cargo into the other grid, or fill its Specials from it.</div></div>
+      <div class="row"><button class="tag" data-copy="unload">unload / load</button><div class="what">On a docked ship's or pod's PB: empty its cargo into the grid it's docked to, or fill its Specials from it. Other ships on the same base are left alone. A timer on the base can run it.</div></div>
     </div>
   </section>
 
