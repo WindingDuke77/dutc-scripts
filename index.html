@@ -248,12 +248,10 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
       <div class="row"><button class="tag" data-copy="[O2]">[O2]</button><div class="what"><b>Oxygen tanks.</b> Total gauge plus a fill bar per tank.</div><button class="shot" data-img="img/power-o2.png" aria-label="Preview of the [O2] screen"><img src="img/power-o2.png" alt="" loading="lazy" width="512" height="512"></button></div>
       <div class="row"><button class="tag" data-copy="[GAS]">[GAS]</button><div class="what"><b>Gas storage.</b> Hydrogen and oxygen together on one screen.</div><button class="shot" data-img="img/power-gas.png" aria-label="Preview of the [GAS] screen"><img src="img/power-gas.png" alt="" loading="lazy" width="512" height="512"></button></div>
       <div class="row"><button class="tag" data-copy="[DOCKED]">[DOCKED]</button><div class="what"><b>Docking list.</b> Every ship or cargo pod docked on a connector: battery %, cargo %, hydrogen %, oxygen %, charging or draining, and which connector it sits on. The name is the grid's name. A ship docked to a docked ship shows "via" that ship.</div><button class="shot" data-img="img/power-docked.png" aria-label="Preview of the [DOCKED] screen"><img src="img/power-docked.png" alt="" loading="lazy" width="512" height="512"></button></div>
-      <div class="row"><button class="tag" data-copy="[BAY A]">[BAY A]</button><div class="what"><b>One docking bay.</b> Put the same tag on the bay's connector. Shows the ship or pod in that bay: docked time, battery, cargo, hydrogen and oxygen, or FREE. Any name works: <code>[BAY 1]</code>, <code>[BAY NORTH]</code>.</div><button class="shot" data-img="img/power-bay.png" aria-label="Preview of the [BAY A] screen"><img src="img/power-bay.png" alt="" loading="lazy" width="512" height="512"></button></div>
     </div>
 
     <div class="group">
       <h3>Block keywords</h3>
-      <div class="row"><button class="tag" data-copy="[BAY A:DOCK]">[BAY A:DOCK]</button><div class="what">On a timer block: triggered when a ship docks in that bay. <code>[BAY A:LEAVE]</code> is triggered when it leaves. The timer's own delay is skipped.</div></div>
       <div class="row"><button class="tag" data-copy="[MAIN]">[MAIN]</button><div class="what">On a power producer: <b>main power</b>, kept on. Works on any reactor, engine or modded generator (fusion reactors, TD Power Core...).</div><button class="shot" data-img="img/power-tiers.png" aria-label="Preview of the [BATT] screen with power tiers"><img src="img/power-tiers.png" alt="" loading="lazy" width="512" height="512"></button></div>
       <div class="row"><button class="tag" data-copy="[BACKUP]">[BACKUP]</button><div class="what">On a power producer: <b>backup power</b>, on at 20%, off at 90%. Untagged hydrogen engines and reactors are backups already. Held off while DUTC Refueler refuels the ship at a dock.</div><button class="shot" data-img="img/power-tierpower.png" aria-label="Preview of the [POWER] screen with power tiers"><img src="img/power-tierpower.png" alt="" loading="lazy" width="512" height="512"></button></div>
       <div class="row"><button class="tag" data-copy="[EMS]">[EMS]</button><div class="what">On a power producer: <b>emergency power</b>, only on at 5%, off again at 30%.</div></div>
@@ -268,7 +266,6 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
       <div class="row"><button class="tag" data-copy="main off">main on|off|auto</button><div class="what">Switch the <code>[MAIN]</code> tier by hand, or back to automatic. Just <code>main</code> toggles it.</div></div>
       <div class="row"><button class="tag" data-copy="backup on">backup on|off|auto</button><div class="what">Same for the <code>[BACKUP]</code> tier. Just <code>backup</code> toggles it.</div></div>
       <div class="row"><button class="tag" data-copy="ems on">ems on|off|auto</button><div class="what">Same for the <code>[EMS]</code> tier. Just <code>ems</code> toggles it. A tier switched by hand shows a * on the screens.</div></div>
-      <div class="row"><button class="tag" data-copy="unload a">unload a / load a</button><div class="what">The ship in <code>[BAY A]</code> empties its cargo into the base, or fills its Special containers from it. Without a name: every bay. The ship needs its own DUTC Inventory Manager running.</div></div>
     </div>
 
     <div class="group">
@@ -436,12 +433,21 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
       <h2>DUTC Refueler</h2>
       <div class="links"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3851189268">Workshop</a></div>
     </div>
-    <p class="intro">Goes on the <b>ship's</b> PB. When the ship docks, batteries go to <b>recharge</b> and tanks to <b>stockpile</b>; when it undocks, everything goes back exactly as it was. No timers needed.</p>
+    <p class="intro">Goes on the <b>ship's</b> PB. When the ship docks, batteries go to <b>recharge</b> and tanks to <b>stockpile</b>; when it undocks, everything goes back exactly as it was. No timers needed. On the <b>base's</b> PB it runs your <b>docking bays</b>.</p>
 
     <div class="group">
       <h3>Screens</h3>
       <div class="row"><button class="tag" data-copy="[REFUEL]">[REFUEL]</button><div class="what"><b>Refuel status.</b> Refuelling or ready, where you're docked, battery gauge with time to full, hydrogen and oxygen bars. <code>NO SUPPLY</code> means this dock has none of that gas, and it doesn't hold up READY. The PB's own screen shows this too.</div><button class="shot" data-img="img/refuel-refuel.png" aria-label="Preview of the [REFUEL] screen"><img src="img/refuel-refuel.png" alt="" loading="lazy" width="512" height="512"></button></div>
       <div class="row"><button class="tag" data-copy="[REFUEL]">[REFUEL]</button><div class="what"><b>No power at the dock.</b> Trade stations and flat bases send nothing: after 15 seconds without any charge the batteries go back to normal and the screen says <code>NO POWER HERE</code>. Tanks keep filling.</div><button class="shot" data-img="img/refuel-nopower.png" aria-label="Preview of the [REFUEL] screen with no power at the dock"><img src="img/refuel-nopower.png" alt="" loading="lazy" width="512" height="512"></button></div>
+    </div>
+
+    <div class="group">
+      <h3>Docking bays</h3>
+      <p class="note">Run the script on the base (or a carrier) and give each docking connector a tag like <code>[BAY A]</code>. Any name works: <code>[BAY 1]</code>, <code>[BAY NORTH]</code>.</p>
+      <div class="row"><button class="tag" data-copy="[BAY A]">[BAY A]</button><div class="what">On a <b>connector</b>: this is bay A. On an <b>LCD</b>: that bay's screen, with the ship or pod in it, docked time, battery, cargo, hydrogen and oxygen, or FREE.</div><button class="shot" data-img="img/refuel-bay.png" aria-label="Preview of the [BAY A] screen"><img src="img/refuel-bay.png" alt="" loading="lazy" width="512" height="512"></button></div>
+      <div class="row"><button class="tag" data-copy="[BAYS]">[BAYS]</button><div class="what"><b>Main list.</b> Every bay, free or not, plus every other docked ship. The PB's own screen on a station shows this too.</div><button class="shot" data-img="img/refuel-bays.png" aria-label="Preview of the [BAYS] screen"><img src="img/refuel-bays.png" alt="" loading="lazy" width="512" height="512"></button></div>
+      <div class="row"><button class="tag" data-copy="[BAY A:DOCK]">[BAY A:DOCK]</button><div class="what">On a timer block: triggered when a ship docks in that bay. <code>[BAY A:LEAVE]</code> is triggered when it leaves. The timer's own delay is skipped.</div></div>
+      <div class="row"><button class="tag" data-copy="unload a">unload a / load a</button><div class="what">Argument, for a button or timer: the ship in <code>[BAY A]</code> empties its cargo into the base, or fills its Special containers from it. Without a name: every bay. The ship needs its own DUTC Inventory Manager running.</div></div>
     </div>
 
     <div class="group">
