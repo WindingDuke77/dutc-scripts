@@ -295,6 +295,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
       <div class="row"><button class="tag" data-copy="[ignore]">[ignore]</button><div class="what">On a solar panel: left out of tracking and the totals.</div></div>
       <div class="row"><button class="tag" data-copy="[SOLAR]">[SOLAR]</button><div class="what">On an <b>oxygen farm</b> or <b>algae farm</b> (half ones too): its array turns the farms to the sun instead of the panels. For arrays with farms on one side, since panels work from either face. Tag the farms that end up in the shade.</div></div>
       <div class="row"><button class="tag" data-copy="[NIGHT]">[NIGHT]</button><div class="what"><b>Night lights.</b> On any light (or any block with an on/off switch): turns on at sunset, off at sunrise. The brightest solar panel decides, so fixed panels work too, no trackers needed. Only switched at sunset and sunrise, so you can still flip it by hand in between.</div></div>
+      <div class="row"><button class="tag" data-copy="[DAY]">[DAY]</button><div class="what">The opposite of <code>[NIGHT]</code>: on at sunrise, off at sunset. Put it on <b>farms</b> (oxygen, algae, modded ones) so they stop drawing power all night. A farm can have both <code>[SOLAR] [DAY]</code>.</div></div>
     </div>
 
     <div class="group">
@@ -314,7 +315,7 @@ dialog p { margin: 10px 2px 0; font: 600 14px var(--mono); color: var(--dim); }
     <div class="group">
       <h3>Settings</h3>
       <p class="note">At the top of the script.</p>
-      <div class="row"><button class="tag alt" data-copy="NIGHT_SUN">NIGHT_SUN</button><div class="what">How dark it has to get before <code>[NIGHT]</code> lights go on: % sun on the brightest panel. Default 5.</div></div>
+      <div class="row"><button class="tag alt" data-copy="NIGHT_SUN">NIGHT_SUN</button><div class="what">How dark it has to get before it counts as night for <code>[NIGHT]</code> and <code>[DAY]</code>: % sun on the brightest panel. Default 5.</div></div>
       <div class="row"><button class="tag alt" data-copy="RECHECK_SECONDS">RECHECK_SECONDS</button><div class="what">How often a locked array looks for a better angle. Default 60.</div></div>
       <div class="row"><button class="tag alt" data-copy="POOR_SUN">POOR_SUN</button><div class="what">An array that settles with less sun than this (%) looks for a brighter side, for when one side is blocked or shaded. Default 60, <code>0</code> = never.</div></div>
       <div class="row"><button class="tag alt" data-copy="LOCK_WHEN_IDLE">LOCK_WHEN_IDLE</button><div class="what">Lock the rotors while they hold position. On by default.</div></div>
